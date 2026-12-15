@@ -1017,3 +1017,158 @@
   .hero-art-premium{animation:none!important}
   .hero-photo-frame-premium,.hero-art-backdrop{transition:none!important}
 }
+
+
+
+/* Paleta mais intensa de chocolate, cacau e caramelo — sem mexer no layout */
+.bakery-site{
+  --bakery-cocoa:#35160f;
+  --bakery-dark:#24100c;
+  --bakery-chocolate:#542719;
+  --bakery-milk:#75402a;
+  --bakery-caramel:#c77b3e;
+  --bakery-gold:#e3ad70;
+  --bakery-cream:#fff0df;
+  --bakery-ivory:#fff8ef;
+  color:#3b2118;
+  background:#fff8ef;
+}
+.bakery-topline{
+  color:#f9e8d4!important;
+  background:linear-gradient(90deg,#24100c,#542719 48%,#32150f)!important;
+  border-color:#a9653d!important;
+}
+.bakery-header{
+  background:linear-gradient(100deg,#fff8ef,#f5e2cd)!important;
+  border-color:#d8b18d!important;
+}
+.bakery-brand,.bakery-nav a{color:#492317!important}
+.brand-mark{
+  color:#fff2df!important;
+  background:linear-gradient(145deg,#8c4729,#4a2015)!important;
+  border-color:#bd8255!important;
+  box-shadow:0 5px 15px #4b211b2b;
+}
+.bakery-cart-button{
+  color:#fff5e9!important;
+  background:linear-gradient(135deg,#6b3420,#35160f)!important;
+  border-color:#9e6340!important;
+}
+.bakery-cart-button span{
+  color:#3a1a10!important;
+  background:#e5b17b!important;
+}
+.bakery-hero-signature{
+  background:
+    radial-gradient(ellipse at 83% 16%,#8c4a2c 0%,transparent 38%),
+    radial-gradient(ellipse at 6% 100%,#6d351e 0%,transparent 46%),
+    linear-gradient(118deg,#32140e 0%,#542719 48%,#2a100b 100%)!important;
+}
+.signature-copy h1{color:#fff1df!important}
+.signature-copy h1 em{color:#e8a45f!important}
+.signature-copy>p{color:#f0d6bd!important}
+.signature-overline{color:#f0b77e!important}
+.signature-overline i{background:#e6a15c!important;box-shadow:0 0 0 5px #e6a15c35!important}
+.bakery-hero-signature .bakery-button.primary{
+  color:#2c120b!important;
+  background:linear-gradient(135deg,#f4c78e,#d88949 55%,#b96532)!important;
+  border-color:#ffdfb2!important;
+  box-shadow:0 12px 28px #16080470,inset 0 1px #fff9!important;
+}
+.signature-secondary{color:#ffe8cf!important;border-color:#d38c53!important}
+.signature-secondary span{color:#ffc17f!important}
+.signature-foot{color:#e0b995!important}
+.signature-foot span{color:#ffc58b!important}
+.signature-foot b{background:#d18b51!important}
+.signature-photo-shape{background:linear-gradient(145deg,#e9a45f,#7d351d)!important}
+.signature-stamp{background:linear-gradient(145deg,#ffe1b9,#d98b52)!important;color:#542416!important;border-color:#fff0d9!important}
+.signature-stamp i{color:#8b3d24!important}
+.signature-photo-note{background:linear-gradient(135deg,#fff2df,#eac49d)!important;color:#421d12!important}
+.signature-photo-note small{color:#98502c!important}
+.signature-photo-note strong{color:#3d1a10!important}
+.signature-chocolate span{
+  background:linear-gradient(90deg,#1b0906,#4b1d10 42%,#8a4522 67%,#2b1009)!important;
+}
+.signature-bottom{color:#f0c59f!important;border-color:#e4a36b55!important}
+.bakery-promise{
+  color:#fff0df!important;
+  background:linear-gradient(90deg,#482014,#6c351e 50%,#3b190f)!important;
+  border-color:#a86437!important;
+}
+.bakery-promise svg{color:#f0b875!important}
+.bakery-promise>i{background:#d59a68!important}
+.bakery-menu-section{
+  color:#3a1b11!important;
+  background:linear-gradient(180deg,#fff7ed,#f5e3d0)!important;
+}
+.section-heading h2{color:#3a1b11!important}
+.section-heading h2 em{color:#a44f28!important}
+.section-heading p{color:#76513d!important}
+.eyebrow{color:#a15b32!important}
+.bakery-categories button,
+.bakery-categories [role="button"]{
+  color:#64351f!important;
+  background:#fff8ef!important;
+  border-color:#d9b18b!important;
+}
+.bakery-categories button[aria-pressed="true"],
+.bakery-categories button.active,
+.bakery-categories .active{
+  color:#fff2df!important;
+  background:linear-gradient(135deg,#783b20,#3b190f)!important;
+  border-color:#a7653e!important;
+}
+.bakery-product-card{
+  background:linear-gradient(160deg,#fffaf3,#f0ddc8)!important;
+  border-color:#d8b18b!important;
+  box-shadow:0 12px 28px #54271914!important;
+}
+.bakery-product-card h3,.product-info h3{color:#482316!important}
+.bakery-product-card p,.product-info p{color:#76513e!important}
+.product-index{color:#fff0df!important;background:#793c20!important}
+.product-add{
+  color:#fff1df!important;
+  background:linear-gradient(135deg,#71351d,#32130c)!important;
+  border-color:#a8663c!important;
+}
+.product-foot{color:#8b5736!important}
+.catalog-note{color:#805a43!important}
+.bakery-story{
+  background:linear-gradient(135deg,#f0d8c0,#fff4e7)!important;
+  color:#472317!important;
+}
+.story-copy h2,.story-copy h3{color:#3b1a10!important}
+.story-copy p{color:#75513d!important}
+.bakery-link{color:#8c4525!important;border-color:#b87549!important}
+.bakery-cta{
+  color:#fff1df!important;
+  background:
+    radial-gradient(ellipse at 82% 20%,#8b492b 0%,transparent 42%),
+    linear-gradient(115deg,#29100b,#572718 55%,#32130c)!important;
+}
+.bakery-cta h2,.bakery-cta h3{color:#fff0df!important}
+.bakery-cta p{color:#f0d3b8!important}
+.bakery-button.light{
+  color:#35170e!important;
+  background:linear-gradient(135deg,#f6d2a3,#d98b4b)!important;
+  border-color:#ffdfb7!important;
+}
+.bakery-footer{
+  color:#f1d7c0!important;
+  background:#21100c!important;
+  border-color:#9c5d37!important;
+}
+.bakery-footer a{color:#efb77f!important}
+.bakery-whatsapp{
+  background:linear-gradient(145deg,#7b3b20,#32140c)!important;
+  border:1px solid #d18a51!important;
+  box-shadow:0 10px 28px #32140c55!important;
+}
+.bakery-toast{
+  color:#fff1df!important;
+  background:#3c1a10!important;
+  border:1px solid #d18a51!important;
+}
+@media(max-width:620px){
+  .bakery-promise{background:linear-gradient(90deg,#4b2115,#71391f)!important}
+}
