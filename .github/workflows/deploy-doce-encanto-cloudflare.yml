@@ -41,11 +41,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          DATABASES="$(wrangler d1 list --json)"
-          DATABASE_ID="$(echo "$DATABASES" | jq -r '.[] | select(.name == "doce-encanto-db") | .uuid' | head -n 1)"
+          DATABASES="$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")"
+          echo "$DATABASES" | jq -e '.success == true' >/dev/null
+          DATABASE_ID="$(echo "$DATABASES" | jq -r '.result[] | select(.name == "doce-encanto-db") | .uuid' | head -n 1)"
           if [ -z "$DATABASE_ID" ] || [ "$DATABASE_ID" = "null" ]; then
-            OUTPUT="$(wrangler d1 create doce-encanto-db --json)"
-            DATABASE_ID="$(echo "$OUTPUT" | jq -r '.uuid // .database_id')"
+            OUTPUT="$(curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"name":"doce-encanto-db"}' "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")"
+            echo "$OUTPUT" | jq -e '.success == true' >/dev/null
+            DATABASE_ID="$(echo "$OUTPUT" | jq -r '.result.uuid')"
           fi
           test -n "$DATABASE_ID" && test "$DATABASE_ID" != "null"
           echo "database_id=$DATABASE_ID" >> "$GITHUB_OUTPUT"
