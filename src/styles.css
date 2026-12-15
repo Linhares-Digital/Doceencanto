@@ -37,6 +37,10 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -74,8 +78,10 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.26 0.018 60);
+  --signal: oklch(0.53 0.15 35);
+  --signal-foreground: oklch(0.98 0.01 85);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -85,12 +91,12 @@
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.56 0.02 60);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
+  --border: oklch(0.89 0.01 75);
   --input: oklch(0.929 0.013 255.508);
   --ring: oklch(0.704 0.04 256.788);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -110,6 +116,8 @@
 
 .dark {
   color-scheme: dark;
+  --signal: oklch(0.72 0.14 35);
+  --signal-foreground: oklch(0.18 0.02 60);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -172,3 +180,38 @@
 @media(max-width:850px){.bakery-nav{gap:18px}.bakery-hero{padding-left:6%;padding-right:6%;min-height:570px}.hero-photo-frame{height:390px}.bakery-menu-section{padding:80px 6%}.bakery-products{grid-template-columns:repeat(2,minmax(0,1fr))}.bakery-story{padding:75px 7%;gap:7%}.story-image{height:360px}.bakery-footer{flex-wrap:wrap}}
 @media(max-width:600px){.bakery-topline{padding:0 4%;font-size:7px;letter-spacing:1px}.bakery-header{height:72px;padding:0 5%}.bakery-brand{font-size:20px}.brand-mark{width:36px;height:36px}.bakery-mobile-toggle{display:block;border:0;background:none;color:#79564f}.bakery-nav{display:none;position:absolute;top:71px;left:0;right:0;background:#fffaf5;padding:20px 6%;flex-direction:column;gap:20px;border-bottom:1px solid #eadbd3}.bakery-nav.is-open{display:flex}.bakery-cart-button{padding:8px 10px;font-size:0;gap:5px}.bakery-cart-button svg{width:18px}.bakery-cart-button span{font-size:10px}.bakery-hero{grid-template-columns:1fr;padding:65px 7% 75px;gap:38px}.hero-copy h1{font-size:51px;letter-spacing:-1.8px}.hero-copy>p{font-size:13px}.hero-art{max-width:390px}.hero-photo-frame{height:330px}.hero-sticker{width:88px;height:88px;right:-8px}.hero-bottom-note{font-size:7px;letter-spacing:1px;left:5%;right:5%}.bakery-promise{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 7%}.bakery-promise i{display:none}.bakery-promise div{font-size:10px}.bakery-menu-section{padding:70px 6%}.section-heading{display:block}.section-heading h2,.story-copy h2{font-size:42px}.section-heading>p{margin-top:18px}.bakery-categories{gap:7px;margin:28px 0 22px}.bakery-categories button{font-size:9px;padding:9px 12px}.bakery-products{grid-template-columns:1fr 1fr;gap:25px 13px}.product-image{height:190px}.product-info h3{font-size:18px}.product-info>p{font-size:10px;min-height:54px}.product-foot{align-items:flex-start;flex-direction:column;gap:7px}.product-foot strong{font-size:12px}.product-foot button{padding:0}.bakery-story{grid-template-columns:1fr;padding:65px 7%;gap:35px}.story-image{height:300px}.story-copy h2{font-size:43px}.bakery-cta{padding:60px 7%}.bakery-cta h2{font-size:40px}.cta-decoration{position:absolute;right:-35px;bottom:-35px;font-size:130px}.bakery-footer{padding:30px 6%;align-items:flex-start;flex-direction:column}.bakery-footer>div{flex-wrap:wrap;gap:16px}.bakery-whatsapp{right:13px;bottom:13px}.bakery-drawer{padding:23px 20px}.bakery-modal{padding:23px 18px}.bakery-form{grid-template-columns:1fr}.bakery-form .wide{grid-column:auto}.bakery-form .full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.bakery-site *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Blank minimal site */
+.blank-site{position:relative;min-height:100vh;overflow:hidden;background:var(--background);color:var(--foreground);font-family:var(--font-display);font-optical-sizing:auto}
+.blank-rules{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:calc(100% / 6) 100%;opacity:.55}
+.blank-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px clamp(24px,6vw,88px)}
+.blank-mark{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--foreground);text-decoration:none}
+.blank-mark span{color:var(--signal)}
+.blank-nav{display:flex;gap:clamp(18px,3vw,38px);font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.blank-nav a{color:var(--muted-foreground);text-decoration:none;transition:color .2s}
+.blank-nav a:hover{color:var(--signal)}
+.blank-hero{position:relative;z-index:2;max-width:1100px;padding:clamp(60px,12vh,150px) clamp(24px,6vw,88px) clamp(70px,12vh,140px)}
+.blank-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-foreground)}
+.blank-dot{width:7px;height:7px;border-radius:50%;background:var(--signal);animation:blankPulse 2.8s ease-in-out infinite}
+.blank-hero h1{margin:clamp(22px,4vh,40px) 0 0;font-size:clamp(56px,11vw,150px);font-weight:300;line-height:.92;letter-spacing:-.04em}
+.blank-hero h1 em{font-style:italic;font-weight:400;color:var(--signal)}
+.blank-lede{margin:clamp(26px,4vh,44px) 0 0;max-width:44ch;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:var(--muted-foreground)}
+.blank-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(34px,6vh,60px)}
+.blank-button{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border:1px solid var(--foreground);background:var(--foreground);color:var(--background);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .25s,border-color .25s,color .25s,background .25s}
+.blank-button:hover{transform:translateY(-3px)}
+.blank-button-ghost{background:transparent;color:var(--foreground);border-color:var(--border)}
+.blank-button-ghost:hover{border-color:var(--signal);color:var(--signal)}
+.blank-index{position:relative;z-index:2;border-top:1px solid var(--border);padding:clamp(40px,7vh,80px) clamp(24px,6vw,88px)}
+.blank-section-label{margin:0;font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-foreground)}
+.blank-list{list-style:none;margin:clamp(26px,4vh,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.blank-list li{display:flex;gap:16px;border-top:1px solid var(--border);padding-top:20px}
+.blank-list-number{font-family:var(--font-mono);font-size:11px;color:var(--signal);padding-top:6px}
+.blank-list h3{margin:0;font-size:clamp(20px,2vw,26px);font-weight:400;letter-spacing:-.01em}
+.blank-list p{margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--muted-foreground)}
+.blank-footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--border);padding:28px clamp(24px,6vw,88px)}
+.blank-footer-note{margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted-foreground)}
+.blank-footer-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--foreground);text-decoration:none;transition:color .2s}
+.blank-footer-link:hover{color:var(--signal)}
+@keyframes blankPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.65)}}
+@media(max-width:760px){.blank-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.blank-site *{animation:none!important;transition:none!important}}
