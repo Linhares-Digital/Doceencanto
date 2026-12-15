@@ -256,7 +256,7 @@ export function DoceEncantoPage() {
 
       <section className="bakery-hero bakery-hero-premium bakery-hero-signature" id="inicio">
         <div className="signature-copy">
-          <span className="signature-overline"><i /> UMA EXPERIÊNCIA FEITA PARA SER SABOREADA</span>
+          <span className="signature-overline"><i /> 🍫 UMA EXPERIÊNCIA FEITA PARA SER SABOREADA ✨</span>
           <h1>
             Pequenos prazeres.<br />
             <em>Grandes momentos.</em>
@@ -269,7 +269,7 @@ export function DoceEncantoPage() {
             <a className="bakery-button primary" href="#cardapio">Conheça nossas delícias <ArrowRight size={17} /></a>
             <a className="signature-secondary" href="#contato">Faça sua encomenda <span>↗</span></a>
           </div>
-          <div className="signature-foot"><span>DOCE ENCANTO</span><b /> CONFEITARIA ARTESANAL</div>
+          <div className="signature-foot"><span>🍰 DOCE ENCANTO</span><b /> CONFEITARIA ARTESANAL ☕</div>
         </div>
         <div className="signature-visual">
           <div className="signature-photo">
@@ -281,29 +281,29 @@ export function DoceEncantoPage() {
           <div className="signature-photo-note"><small>O prazer mora</small><strong>nos detalhes.</strong></div>
         </div>
         <div className="signature-bottom">
-          <span>BOLOS & SOBREMESAS</span><span>DOCES FEITOS À MÃO</span><span>ENCOMENDAS ESPECIAIS</span>
+          <span>🍫 BOLOS & SOBREMESAS</span><span>🍓 DOCES FEITOS À MÃO</span><span>🎂 ENCOMENDAS ESPECIAIS</span>
         </div>
       </section>
 
       <section className="bakery-promise">
         <div>
           <ChefHat />
-          <span>Produção artesanal</span>
+          <span>🍰 Produção artesanal</span>
         </div>
         <i />
         <div>
           <Heart />
-          <span>Feito com carinho</span>
+          <span>🤎 Feito com carinho</span>
         </div>
         <i />
         <div>
           <Clock3 />
-          <span>Encomendas planejadas</span>
+          <span>🎁 Encomendas planejadas</span>
         </div>
         <i />
         <div>
           <Sparkles />
-          <span>Detalhes que encantam</span>
+          <span>✨ Detalhes que encantam</span>
         </div>
       </section>
 
