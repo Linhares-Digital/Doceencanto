@@ -254,46 +254,55 @@ export function DoceEncantoPage() {
         </button>
       </header>
 
-      <section className="bakery-hero" id="inicio">
+      <section className="bakery-hero bakery-hero-premium" id="inicio">
         <div className="hero-copy">
-          <span className="eyebrow">
-            <Sparkles size={14} /> PEQUENOS DETALHES, GRANDES MEMÓRIAS
+          <span className="eyebrow hero-kicker">
+            <span className="kicker-dot" /> CONFEITARIA ARTESANAL · FEITA COM AFETO
           </span>
           <h1>
-            Cada momento merece <em>um doce especial.</em>
+            Seu momento merece <em>um doce inesquecível.</em>
           </h1>
           <p>
-            Sabores, carinho e beleza em cada criação. Doces preparados para transformar seus
-            momentos em lembranças inesquecíveis.
+            Bolos, doces e pequenos encantos preparados com cuidado para transformar encontros
+            especiais em lembranças que ficam.
           </p>
           <div className="hero-actions">
             <a className="bakery-button primary" href="#cardapio">
-              Explorar cardápio <ArrowRight size={17} />
+              Descobrir sabores <ArrowRight size={17} />
             </a>
             <a className="bakery-button text-button" href="#contato">
-              Fazer minha encomenda
+              Encomendar agora <span className="hero-link-arrow">↗</span>
             </a>
           </div>
-          <div className="hero-signature">
-            <span className="signature-line" /> Feito à mão, com afeto em cada camada.
+          <div className="hero-proof">
+            <span className="proof-line" />
+            <span>Preparado à mão. Pensado para encantar.</span>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="hero-photo-frame">
-            <img src={heroImage} alt="Bolo decorado com flores delicadas" />
+        <div className="hero-art hero-art-premium">
+          <div className="hero-art-backdrop" aria-hidden="true" />
+          <div className="hero-photo-frame hero-photo-frame-premium">
+            <img src={heroImage} alt="Bolo artesanal de chocolate com cobertura cremosa" />
           </div>
           <div className="chocolate-drip" aria-hidden="true">
             <span className="chocolate-drop drop-one" />
             <span className="chocolate-drop drop-two" />
             <span className="chocolate-drop drop-three" />
           </div>
+          <div className="hero-image-caption">
+            <span className="caption-rule" />
+            <span>O sabor de celebrar</span>
+            <strong>começa nos detalhes.</strong>
+          </div>
+          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
           <div className="cocoa-dust cocoa-dust-one" aria-hidden="true" />
           <div className="cocoa-dust cocoa-dust-two" aria-hidden="true" />
         </div>
         <div className="hero-bottom-note">
-          <span>01 / 03</span>
-          <span>DOCE ENCANTO · CONFEITARIA</span>
-          <span>↓ ROLE PARA DESCOBRIR</span>
+          <span>DOCE ENCANTO</span>
+          <span>BOLOS · DOCES · MOMENTOS</span>
+          <span>ROLE PARA DESCOBRIR ↓</span>
         </div>
       </section>
 
