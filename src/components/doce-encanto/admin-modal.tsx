@@ -9,6 +9,8 @@ type AdminModalProps = {
   onNewProductChange: (next: NewProduct) => void;
   whatsapp: string;
   onWhatsappChange: (value: string) => void;
+  deliveryFee: string;
+  onDeliveryFeeChange: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onClose: () => void;
 };
@@ -18,6 +20,8 @@ export function AdminModal({
   onNewProductChange,
   whatsapp,
   onWhatsappChange,
+  deliveryFee,
+  onDeliveryFeeChange,
   onSubmit,
   onClose,
 }: AdminModalProps) {
@@ -95,7 +99,16 @@ export function AdminModal({
               placeholder="55 00 00000-0000"
             />
           </label>
-          <p>As alterações desta demonstração ficam apenas na memória desta página.</p>
+          <label>
+            Taxa de entrega (R$)
+            <input
+              inputMode="decimal"
+              value={deliveryFee}
+              onChange={(e) => onDeliveryFeeChange(e.target.value)}
+              placeholder="0,00"
+            />
+          </label>
+          <p>Produtos, WhatsApp, taxa de entrega e sacola ficam salvos neste navegador. Esta área ainda não possui login seguro nem banco de dados compartilhado.</p>
         </div>
       </section>
     </CatalogOverlay>
