@@ -32,7 +32,7 @@ import {
 } from "./catalog";
 
 const heroImage =
-  "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=90";
+  "https://www.thepostoakhotel.com/img/bouchee/3.jpg";
 
 export function bakeryHead() {
   return {
@@ -254,55 +254,34 @@ export function DoceEncantoPage() {
         </button>
       </header>
 
-      <section className="bakery-hero bakery-hero-premium" id="inicio">
-        <div className="hero-copy">
-          <span className="eyebrow hero-kicker">
-            <span className="kicker-dot" /> CONFEITARIA ARTESANAL · FEITA COM AFETO
-          </span>
+      <section className="bakery-hero bakery-hero-premium bakery-hero-signature" id="inicio">
+        <div className="signature-copy">
+          <span className="signature-overline"><i /> UMA EXPERIÊNCIA FEITA PARA SER SABOREADA</span>
           <h1>
-            Seu momento merece <em>um doce inesquecível.</em>
+            Pequenos prazeres.<br />
+            <em>Grandes momentos.</em>
           </h1>
           <p>
-            Bolos, doces e pequenos encantos preparados com cuidado para transformar encontros
-            especiais em lembranças que ficam.
+            Da primeira colherada ao último detalhe, criamos doces artesanais para deixar cada
+            celebração ainda mais especial.
           </p>
-          <div className="hero-actions">
-            <a className="bakery-button primary" href="#cardapio">
-              Descobrir sabores <ArrowRight size={17} />
-            </a>
-            <a className="bakery-button text-button" href="#contato">
-              Encomendar agora <span className="hero-link-arrow">↗</span>
-            </a>
+          <div className="signature-actions">
+            <a className="bakery-button primary" href="#cardapio">Conheça nossas delícias <ArrowRight size={17} /></a>
+            <a className="signature-secondary" href="#contato">Faça sua encomenda <span>↗</span></a>
           </div>
-          <div className="hero-proof">
-            <span className="proof-line" />
-            <span>Preparado à mão. Pensado para encantar.</span>
-          </div>
+          <div className="signature-foot"><span>DOCE ENCANTO</span><b /> CONFEITARIA ARTESANAL</div>
         </div>
-        <div className="hero-art hero-art-premium">
-          <div className="hero-art-backdrop" aria-hidden="true" />
-          <div className="hero-photo-frame hero-photo-frame-premium">
-            <img src={heroImage} alt="Bolo artesanal de chocolate com cobertura cremosa" />
+        <div className="signature-visual">
+          <div className="signature-photo">
+            <img src={heroImage} alt="Seleção de doces finos e sobremesas artesanais da confeitaria" />
           </div>
-          <div className="chocolate-drip" aria-hidden="true">
-            <span className="chocolate-drop drop-one" />
-            <span className="chocolate-drop drop-two" />
-            <span className="chocolate-drop drop-three" />
-          </div>
-          <div className="hero-image-caption">
-            <span className="caption-rule" />
-            <span>O sabor de celebrar</span>
-            <strong>começa nos detalhes.</strong>
-          </div>
-          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-          <div className="cocoa-dust cocoa-dust-one" aria-hidden="true" />
-          <div className="cocoa-dust cocoa-dust-two" aria-hidden="true" />
+          <div className="signature-photo-shape" />
+          <div className="signature-stamp"><span>FEITO</span><strong>com<br/>carinho</strong><i>✳</i></div>
+          <div className="signature-chocolate" aria-hidden="true"><span/><span/><span/></div>
+          <div className="signature-photo-note"><small>O prazer mora</small><strong>nos detalhes.</strong></div>
         </div>
-        <div className="hero-bottom-note">
-          <span>DOCE ENCANTO</span>
-          <span>BOLOS · DOCES · MOMENTOS</span>
-          <span>ROLE PARA DESCOBRIR ↓</span>
+        <div className="signature-bottom">
+          <span>BOLOS & SOBREMESAS</span><span>DOCES FEITOS À MÃO</span><span>ENCOMENDAS ESPECIAIS</span>
         </div>
       </section>
 
