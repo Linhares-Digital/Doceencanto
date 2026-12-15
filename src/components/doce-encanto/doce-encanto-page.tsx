@@ -21,7 +21,10 @@ import {
   emptyNewProduct,
   fallbackImage,
   initialProducts,
+  isCartLine,
+  isProduct,
   money,
+  toNumber,
   type CartLine,
   type Customer,
   type NewProduct,
@@ -67,11 +70,42 @@ export function DoceEncantoPage() {
   const [whatsapp, setWhatsapp] = useState("");
   const [newProduct, setNewProduct] = useState<NewProduct>(emptyNewProduct);
   const [today, setToday] = useState("");
+  const [deliveryFee, setDeliveryFee] = useState("0");
+  const [storageReady, setStorageReady] = useState(false);
 
-  // The clock is read after mount so the server and the browser render the same markup.
+  // The clock and the browser storage are read after mount so the server and the
+  // browser render the same markup.
   useEffect(() => {
-    setToday(new Date().toISOString().slice(0, 10));
+    const now = new Date();
+    setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    try {
+      const savedProducts = localStorage.getItem("doce-encanto-products");
+      const savedCart = localStorage.getItem("doce-encanto-cart");
+      const savedWhatsapp = localStorage.getItem("doce-encanto-whatsapp");
+      const savedDeliveryFee = localStorage.getItem("doce-encanto-delivery-fee");
+      if (savedProducts) {
+        const parsed: unknown = JSON.parse(savedProducts);
+        if (Array.isArray(parsed)) setProducts(parsed.filter(isProduct));
+      }
+      if (savedCart) {
+        const parsed: unknown = JSON.parse(savedCart);
+        if (Array.isArray(parsed)) setCart(parsed.filter(isCartLine));
+      }
+      if (savedWhatsapp) setWhatsapp(savedWhatsapp);
+      if (savedDeliveryFee) setDeliveryFee(savedDeliveryFee);
+    } catch {
+      setNotice("Não foi possível recuperar as configurações salvas neste navegador.");
+    }
+    setStorageReady(true);
   }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    localStorage.setItem("doce-encanto-products", JSON.stringify(products));
+    localStorage.setItem("doce-encanto-cart", JSON.stringify(cart));
+    localStorage.setItem("doce-encanto-whatsapp", whatsapp);
+    localStorage.setItem("doce-encanto-delivery-fee", deliveryFee);
+  }, [products, cart, whatsapp, deliveryFee, storageReady]);
 
   const visibleProducts = useMemo(
     () => products.filter((item) => category === "Todos" || item.category === category),
@@ -138,9 +172,13 @@ export function DoceEncantoPage() {
         `Data desejada: ${customer.date || "A combinar"}`,
         `Entrega/retirada: ${customer.fulfillment}`,
         `Endereço: ${customer.address || "Não informado"}`,
+        `Taxa de entrega configurada: ${customer.fulfillment === "Entrega" ? money(toNumber(deliveryFee)) : "R$ 0,00"}`,
         `Observações: ${customer.notes || "—"}`,
         "",
-        hasUnpriced ? "Gostaria de receber um orçamento." : `Total estimado: ${money(total)}`,
+        hasUnpriced ? "Gostaria de receber um orçamento." : `Subtotal: ${money(total)}`,
+        !hasUnpriced && customer.fulfillment === "Entrega"
+          ? `Total estimado com entrega: ${money(total + toNumber(deliveryFee))}`
+          : "",
       ].join("\n"),
     );
 
@@ -448,6 +486,8 @@ export function DoceEncantoPage() {
           onNewProductChange={setNewProduct}
           whatsapp={whatsapp}
           onWhatsappChange={setWhatsapp}
+          deliveryFee={deliveryFee}
+          onDeliveryFeeChange={setDeliveryFee}
           onSubmit={saveProduct}
           onClose={() => setAdminOpen(false)}
         />

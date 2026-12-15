@@ -106,3 +106,35 @@ export const emptyNewProduct: NewProduct = {
 
 export const money = (value: number) =>
   value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+/** Reads a Brazilian-style amount such as "12,50" as a number, falling back to zero. */
+export const toNumber = (value: string) => {
+  const parsed = Number(value.replace(",", "."));
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function isProduct(value: unknown): value is Product {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value["id"] === "string" &&
+    typeof value["name"] === "string" &&
+    typeof value["category"] === "string" &&
+    typeof value["description"] === "string" &&
+    (value["price"] === null || typeof value["price"] === "number") &&
+    typeof value["available"] === "boolean" &&
+    typeof value["image"] === "string"
+  );
+}
+
+export function isCartLine(value: unknown): value is CartLine {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value["productId"] === "string" &&
+    typeof value["quantity"] === "number" &&
+    typeof value["note"] === "string"
+  );
+}
