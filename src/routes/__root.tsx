@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "nada. — um site sem nada" },
+      { title: "Doce Encanto Confeitaria" },
       {
         name: "description",
-        content: "Um espaço em branco, de propósito: só respiro e tipografia até o conteúdo chegar.",
+        content: "Bolos personalizados, brigadeiros, tortas, doces finos e kits para festas.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "nada. — um site sem nada" },
+      { property: "og:title", content: "Doce Encanto Confeitaria" },
       {
         property: "og:description",
-        content: "Um espaço em branco, de propósito: só respiro e tipografia até o conteúdo chegar.",
+        content: "Bolos personalizados, brigadeiros, tortas, doces finos e kits para festas.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -100,12 +100,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
