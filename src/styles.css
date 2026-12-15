@@ -418,3 +418,145 @@
 @media(prefers-reduced-motion:reduce){
   .bakery-product-card,.product-image img,.story-image,.hero-photo-frame{transition:none!important}
 }
+
+
+
+/* Doce Encanto — sem selo circular; chocolate vivo e movimento delicado */
+.bakery-site .hero-sticker,
+.bakery-site .hero-sticker *{display:none!important}
+.hero-art{position:relative;isolation:isolate}
+.hero-photo-frame{position:relative;z-index:1;overflow:hidden}
+.chocolate-drip{
+  position:absolute;
+  z-index:4;
+  top:-5px;
+  right:8%;
+  width:74%;
+  height:54px;
+  pointer-events:none;
+  background:linear-gradient(180deg,#2b130f 0%,#4b2118 48%,#6a3423 100%);
+  border-radius:0 0 44% 24%;
+  clip-path:polygon(0 0,100% 0,100% 44%,94% 44%,92% 100%,87% 100%,85% 48%,73% 48%,71% 82%,66% 82%,64% 46%,49% 46%,47% 100%,42% 100%,40% 47%,25% 47%,23% 76%,18% 76%,16% 45%,0 45%);
+  filter:drop-shadow(0 7px 7px #32150f42);
+  transform-origin:top center;
+  animation:chocolateGloss 7s ease-in-out infinite;
+}
+.chocolate-drip::before{
+  content:"";
+  position:absolute;
+  inset:0 0 48% 0;
+  background:linear-gradient(100deg,transparent 8%,#d49a6a80 30%,transparent 52%,#f1c18a55 75%,transparent 90%);
+  opacity:.7;
+  mix-blend-mode:screen;
+}
+.chocolate-drop{
+  position:absolute;
+  top:34px;
+  display:block;
+  width:12px;
+  height:25px;
+  border-radius:0 0 9px 9px;
+  background:linear-gradient(90deg,#32150f,#743b25 55%,#3b1b13);
+  box-shadow:inset 2px 0 3px #d29b6a55,0 5px 8px #32150f30;
+  transform-origin:top center;
+}
+.drop-one{left:23%;height:23px;animation:dripOne 5.8s ease-in-out infinite}
+.drop-two{left:56%;height:32px;animation:dripTwo 6.6s ease-in-out infinite}
+.drop-three{left:82%;height:19px;animation:dripThree 5.2s ease-in-out infinite}
+.cocoa-dust{
+  position:absolute;
+  z-index:5;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  pointer-events:none;
+  background:#6a3828;
+  box-shadow:15px 22px 0 -2px #8a5339,33px 4px 0 -1px #4a251b,48px 28px 0 -3px #a36b49,65px 12px 0 -2px #633421;
+  opacity:.45;
+  filter:blur(.3px);
+  animation:cocoaDrift 8s ease-in-out infinite;
+}
+.cocoa-dust-one{top:12%;left:2%}
+.cocoa-dust-two{right:2%;bottom:18%;transform:scale(.7);animation-delay:-4s}
+.bakery-hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:-9%;
+  bottom:-22%;
+  width:48%;
+  height:55%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#b77a5630 0%,#d49a6a16 40%,transparent 72%);
+  filter:blur(18px);
+  pointer-events:none;
+}
+.bakery-menu-section{position:relative;isolation:isolate}
+.bakery-menu-section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:7px;
+  background:linear-gradient(90deg,transparent,#9a573c55 18%,#d29a6d66 50%,#9a573c55 82%,transparent);
+  opacity:.55;
+  pointer-events:none;
+}
+.bakery-product-card{overflow:hidden}
+.bakery-product-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(125deg,#ffffff38 0%,transparent 35%,transparent 70%,#9d65400b 100%);
+  opacity:.7;
+}
+.product-image{overflow:hidden;position:relative}
+.product-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(145deg,#fff8ef22,transparent 42%,#3a1b1410);
+}
+.bakery-cta{isolation:isolate}
+.bakery-cta::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-30px;
+  left:0;
+  right:0;
+  height:38px;
+  background:
+    radial-gradient(ellipse at 8% 100%,#4a241b 0 24px,transparent 25px),
+    radial-gradient(ellipse at 24% 100%,#4a241b 0 16px,transparent 17px),
+    radial-gradient(ellipse at 48% 100%,#4a241b 0 22px,transparent 23px),
+    radial-gradient(ellipse at 72% 100%,#4a241b 0 14px,transparent 15px),
+    linear-gradient(#4a241b,#4a241b);
+  opacity:.2;
+  pointer-events:none;
+}
+.bakery-cta>div{position:relative;z-index:1}
+@keyframes chocolateGloss{
+  0%,100%{transform:translateY(0) rotate(0deg);filter:drop-shadow(0 7px 7px #32150f42)}
+  50%{transform:translateY(3px) rotate(.25deg);filter:drop-shadow(0 10px 9px #32150f55)}
+}
+@keyframes dripOne{0%,100%{transform:scaleY(.92)}50%{transform:scaleY(1.16)}}
+@keyframes dripTwo{0%,100%{transform:scaleY(1)}48%{transform:scaleY(1.12)}}
+@keyframes dripThree{0%,100%{transform:scaleY(1.05)}55%{transform:scaleY(.86)}}
+@keyframes cocoaDrift{
+  0%,100%{translate:0 0;opacity:.28}
+  50%{translate:5px -12px;opacity:.55}
+}
+@media(max-width:600px){
+  .chocolate-drip{width:77%;height:43px;right:5%}
+  .chocolate-drop{top:28px;width:9px}
+  .drop-one{height:18px}.drop-two{height:25px}.drop-three{height:15px}
+  .cocoa-dust{opacity:.25;scale:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  .chocolate-drip,.chocolate-drop,.cocoa-dust{animation:none!important}
+}
