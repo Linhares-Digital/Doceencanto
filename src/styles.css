@@ -215,3 +215,22 @@
 @keyframes blankPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.65)}}
 @media(max-width:760px){.blank-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.blank-site *{animation:none!important;transition:none!important}}
+
+
+/* Doce Encanto — interações premium, acessíveis e adaptáveis ao toque */
+.bakery-product-card{perspective:1000px;transform-style:preserve-3d}
+.bakery-product-card:hover{transform:translateY(-8px) rotateX(1deg);filter:drop-shadow(0 18px 18px #79564f18)}
+.product-image{box-shadow:0 8px 22px #79564f0b}
+.product-image img{will-change:transform}
+.product-add,.bakery-button,.bakery-cart-button,.bakery-whatsapp{position:relative;overflow:hidden}
+.product-add:active,.bakery-button:active,.bakery-cart-button:active,.bakery-whatsapp:active{transform:scale(.97)}
+.bakery-button:focus-visible,.bakery-categories button:focus-visible,.product-foot button:focus-visible,.product-add:focus-visible,.bakery-whatsapp:focus-visible{outline:2px solid #b77a7d;outline-offset:4px}
+.bakery-hero{isolation:isolate}
+.hero-photo-frame{transition:box-shadow .5s,transform .5s}
+.hero-art:hover .hero-photo-frame{transform:rotate(-1deg) translateY(-4px);box-shadow:0 32px 80px #76514430}
+.hero-sparkle{animation:sparkleDrift 6s ease-in-out infinite}
+.sparkle-two{animation-delay:-3s}
+@keyframes sparkleDrift{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(5px,-10px,0) rotate(18deg)}}
+.bakery-site{scroll-behavior:smooth}
+@media(hover:none){.bakery-product-card:hover{transform:none;filter:none}.hero-art:hover .hero-photo-frame{transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.bakery-site,.bakery-site *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
