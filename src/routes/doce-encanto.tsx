@@ -157,4 +157,7 @@ function DoceEncanto() {
   );
 }
 
-export const Route = createFileRoute("/doce-encanto")({\n  head: () => ({ meta: [{ title: "Doce Encanto Confeitaria | Cada momento merece um doce especial" }, { name: "description", content: "Bolos personalizados, brigadeiros, tortas, doces finos e kits para festas. Encomende com carinho." }] }),\n  component: DoceEncanto,\n});
+export const Route = createFileRoute("/doce-encanto")({
+  head: () => ({ meta: [{ title: "Doce Encanto Confeitaria | Cada momento merece um doce especial" }, { name: "description", content: "Bolos personalizados, brigadeiros, tortas, doces finos e kits para festas. Encomende com carinho." }] }),
+  component: DoceEncanto,
+});
