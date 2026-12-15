@@ -62,7 +62,6 @@ jobs:
           wrangler d1 migrations apply doce-encanto-db --remote --config cloudflare/wrangler.deploy.toml
 
       - name: Configure Mercado Pago secrets
-        if: ${{ secrets.MERCADOPAGO_ACCESS_TOKEN != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -71,9 +70,13 @@ jobs:
           D1_DATABASE_ID: ${{ steps.d1.outputs.database_id }}
         run: |
           set -euo pipefail
-          printf '%s' "$MERCADOPAGO_ACCESS_TOKEN" | wrangler secret put MP_ACCESS_TOKEN --config cloudflare/wrangler.deploy.toml
-          if [ -n "$MERCADOPAGO_WEBHOOK_SECRET" ]; then
-            printf '%s' "$MERCADOPAGO_WEBHOOK_SECRET" | wrangler secret put MP_WEBHOOK_SECRET --config cloudflare/wrangler.deploy.toml
+          if [ -n "$MERCADOPAGO_ACCESS_TOKEN" ]; then
+            printf '%s' "$MERCADOPAGO_ACCESS_TOKEN" | wrangler secret put MP_ACCESS_TOKEN --config cloudflare/wrangler.deploy.toml
+            if [ -n "$MERCADOPAGO_WEBHOOK_SECRET" ]; then
+              printf '%s' "$MERCADOPAGO_WEBHOOK_SECRET" | wrangler secret put MP_WEBHOOK_SECRET --config cloudflare/wrangler.deploy.toml
+            fi
+          else
+            echo "Mercado Pago ainda sem token: Worker será publicado, mas o checkout ficará desativado."
           fi
 
       - name: Deploy Worker
