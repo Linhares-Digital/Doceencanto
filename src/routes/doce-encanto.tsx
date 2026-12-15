@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowRight, CakeSlice, Check, ChefHat, ChevronDown, Clock3, Heart,
-  Instagram, MapPin, Menu, Minus, Plus, ShoppingBag, Sparkles, Trash2, X,
+  ArrowRight, CakeSlice, ChefHat, Clock3, Heart, MapPin, Menu, Minus,
+  Plus, ShoppingBag, Sparkles, Trash2, X,
 } from "lucide-react";
 
 type Product = {
@@ -18,7 +18,7 @@ type CartLine = { productId: string; quantity: number; note: string };
 
 const initialProducts: Product[] = [
   { id: "bolo", name: "Bolos personalizados", category: "Bolos personalizados", description: "Criações feitas sob encomenda para celebrar do seu jeito.", price: null, available: true, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" },
-  { id: "brigadeiro", name: "Brigadeiros", category: "Brigadeiros", description: "Pequenos momentos de felicidade, feitos à mão.", price: null, available: true, image: "https://images.unsplash.com/photo- eplaceholder" },
+  { id: "brigadeiro", name: "Brigadeiros", category: "Brigadeiros", description: "Pequenos momentos de felicidade, feitos à mão.", price: null, available: true, image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85" },
   { id: "torta", name: "Tortas", category: "Tortas", description: "Receitas delicadas para compartilhar bons momentos.", price: null, available: true, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85" },
   { id: "doces", name: "Doces finos", category: "Doces finos", description: "Acabamento elegante para ocasiões especiais.", price: null, available: true, image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=85" },
   { id: "kit", name: "Kits para festas", category: "Kits para festas", description: "Uma seleção especial para deixar sua comemoração completa.", price: null, available: true, image: "https://images.unsplash.com/photo-1557308536-ee471ef2c390?auto=format&fit=crop&w=1000&q=85" },
@@ -65,7 +65,7 @@ function DoceEncanto() {
     setCart((current) => current.map((line) => line.productId === id ? { ...line, quantity: line.quantity + delta } : line).filter((line) => line.quantity > 0));
   }
 
-  function sendOrder(event: React.FormEvent<HTMLFormElement>) {
+  function sendOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const lines = cart.map((line) => {
       const product = products.find((item) => item.id === line.productId);
@@ -157,4 +157,4 @@ function DoceEncanto() {
   );
 }
 
-export const Route = createFileRoute("/doce-encanto")({ component: DoceEncanto });
+export const Route = createFileRoute("/doce-encanto")({\n  head: () => ({ meta: [{ title: "Doce Encanto Confeitaria | Cada momento merece um doce especial" }, { name: "description", content: "Bolos personalizados, brigadeiros, tortas, doces finos e kits para festas. Encomende com carinho." }] }),\n  component: DoceEncanto,\n});
