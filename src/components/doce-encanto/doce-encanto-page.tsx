@@ -282,13 +282,13 @@ export function DoceEncantoPage() {
           <div className="hero-photo-frame">
             <img src={heroImage} alt="Bolo decorado com flores delicadas" />
           </div>
-          <div className="hero-sticker">
-            <span>feito com</span>
-            <strong>amor</strong>
-            <Heart size={18} fill="currentColor" />
+          <div className="chocolate-drip" aria-hidden="true">
+            <span className="chocolate-drop drop-one" />
+            <span className="chocolate-drop drop-two" />
+            <span className="chocolate-drop drop-three" />
           </div>
-          <span className="hero-sparkle sparkle-one">✳</span>
-          <span className="hero-sparkle sparkle-two">✧</span>
+          <div className="cocoa-dust cocoa-dust-one" aria-hidden="true" />
+          <div className="cocoa-dust cocoa-dust-two" aria-hidden="true" />
         </div>
         <div className="hero-bottom-note">
           <span>01 / 03</span>
