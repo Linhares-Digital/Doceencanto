@@ -228,7 +228,7 @@ export default {
           "Endereço: " + (address || "Não informado"),
           "Observações: " + (notes || "Nenhuma"),
           "Confirme disponibilidade, prazo e forma de pagamento, por favor."
-        ].join("\\n");
+        ].join("\n");
         return json({ orderId, whatsappUrl: "https://wa.me/5562994897943?text=" + encodeURIComponent(message), manualConfirmation: true }, 201, allowedOrigin);
       } catch (error) {
         return json({ error: error instanceof Error ? error.message : "Não foi possível registrar a encomenda." }, 500, allowedOrigin);
