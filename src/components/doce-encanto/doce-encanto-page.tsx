@@ -33,6 +33,7 @@ import {
 
 const heroImage =
   "https://www.thepostoakhotel.com/img/bouchee/3.jpg";
+const API_BASE_URL = "https://doce-encanto-api.yurilinharespz.workers.dev";
 
 export function bakeryHead() {
   return {
@@ -180,7 +181,7 @@ export function DoceEncantoPage() {
     ].join("\n");
 
     try {
-      const response = await fetch("/api/orders", {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
