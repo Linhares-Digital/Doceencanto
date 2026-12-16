@@ -366,8 +366,7 @@ export function DoceEncantoPage() {
         </div>
 
         <p className="catalog-note">
-          Os itens e valores exibidos podem ser personalizados pela confeitaria. Produtos sem preço
-          definido são enviados para orçamento.
+          Produtos, fotos e preços são ilustrativos para demonstração. Confirme valores, tamanhos, personalizações e disponibilidade diretamente com a confeitaria pelo WhatsApp.
         </p>
       </section>
 
