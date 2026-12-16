@@ -67,7 +67,7 @@ export function DoceEncantoPage() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [notice, setNotice] = useState("");
   const [customer, setCustomer] = useState<Customer>(emptyCustomer);
-  const [whatsapp, setWhatsapp] = useState("");
+  const [whatsapp, setWhatsapp] = useState("62994897943");
   const [newProduct, setNewProduct] = useState<NewProduct>(emptyNewProduct);
   const [today, setToday] = useState("");
   const [deliveryFee, setDeliveryFee] = useState("0");
