@@ -211,7 +211,7 @@ export function DoceEncantoPage() {
       // The WhatsApp fallback below keeps the customer able to send the request.
     }
 
-    window.location.href = `https://wa.me/${whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(message)}`;
+    window.location.href = `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
   }
 
   function saveProduct(event: FormEvent<HTMLFormElement>) {
