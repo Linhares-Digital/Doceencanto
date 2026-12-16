@@ -84,3 +84,9 @@ jobs:
           done
           echo "::error::Doce Encanto API health check failed."
           exit 1
+      - name: Verify live products API and D1
+        run: |
+          set -euo pipefail
+          BODY="$(curl --fail --silent --show-error "https://doce-encanto-api.yurilinharespz.workers.dev/api/products")"
+          echo "Products response: $BODY"
+          echo "$BODY" | grep -q '"products"' || (echo "::error::Products API did not return catalog data from D1." && exit 1)
