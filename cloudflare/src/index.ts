@@ -194,7 +194,8 @@ export default {
       const total = subtotal + deliveryFee;
       const orderId = uuid();
       try {
-        const preference = env.PAYMENTS_ENABLED === "true" && env.MP_ACCESS_TOKEN
+        const paymentsEnabled = false; // Mercado Pago is intentionally left for the owner to connect later.
+        const preference = paymentsEnabled && env.MP_ACCESS_TOKEN
           ? await createPreference(env, orderId, [
               ...items.map((item) => ({ name: item.name, quantity: item.quantity, unit_price: item.unitCents / 100 })),
               ...(deliveryFee > 0 ? [{ name: "Taxa de entrega", quantity: 1, unit_price: deliveryFee / 100 }] : []),
