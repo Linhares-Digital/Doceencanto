@@ -177,17 +177,18 @@ export default {
         `SELECT id, name, price_cents, available FROM products WHERE id IN (${placeholders})`,
       ).bind(...ids).all<{ id: string; name: string; price_cents: number | null; available: number }>();
       if (rows.results.length !== ids.length) return json({ error: "Produto não encontrado no catálogo." }, 400, allowedOrigin);
-      if (rows.results.some((product) => !product.available || cents(product.price_cents) === null)) {
-        return json({ error: "Há produto indisponível ou sem preço. Solicite um orçamento pelo WhatsApp." }, 409, allowedOrigin);
+      if (rows.results.some((product) => !product.available)) {
+        return json({ error: "Há produto indisponível no catálogo. Atualize a página e tente novamente." }, 409, allowedOrigin);
       }
       const items = rows.results.map((product) => ({
         id: product.id,
         name: product.name,
         quantity: normalized.get(product.id) || 0,
-        unitCents: product.price_cents as number,
+        unitCents: cents(product.price_cents),
       }));
-      const subtotal = items.reduce((sum, item) => sum + item.unitCents * item.quantity, 0);
-      if (!Number.isSafeInteger(subtotal) || subtotal <= 0) return json({ error: "Total do pedido inválido." }, 400, allowedOrigin);
+      const hasUnpriced = items.some((item) => item.unitCents === null);
+      const subtotal = items.reduce((sum, item) => sum + (item.unitCents ?? 0) * item.quantity, 0);
+      if (!Number.isSafeInteger(subtotal) || (subtotal <= 0 && !hasUnpriced)) return json({ error: "Total do pedido inválido." }, 400, allowedOrigin);
       const feeSetting = await env.DB.prepare("SELECT value FROM store_settings WHERE key = 'delivery_fee_cents'")
         .first<{ value: string }>();
       const deliveryFee = fulfillment === "Entrega" ? Math.max(0, Number(feeSetting?.value || 0)) : 0;
@@ -195,9 +196,9 @@ export default {
       const orderId = uuid();
       try {
         const paymentsEnabled = false; // Mercado Pago is intentionally left for the owner to connect later.
-        const preference = paymentsEnabled && env.MP_ACCESS_TOKEN
+        const preference = paymentsEnabled && env.MP_ACCESS_TOKEN && !hasUnpriced
           ? await createPreference(env, orderId, [
-              ...items.map((item) => ({ name: item.name, quantity: item.quantity, unit_price: item.unitCents / 100 })),
+              ...items.map((item) => ({ name: item.name, quantity: item.quantity, unit_price: (item.unitCents ?? 0) / 100 })),
               ...(deliveryFee > 0 ? [{ name: "Taxa de entrega", quantity: 1, unit_price: deliveryFee / 100 }] : []),
             ], url.origin)
           : null;
@@ -211,16 +212,16 @@ export default {
         for (const item of items) {
           await env.DB.prepare(
             "INSERT INTO order_items (order_id, product_id, product_name, unit_price_cents, quantity, line_total_cents) VALUES (?, ?, ?, ?, ?, ?)",
-          ).bind(orderId, item.id, item.name, item.unitCents, item.quantity, item.unitCents * item.quantity).run();
+          ).bind(orderId, item.id, item.name, item.unitCents ?? 0, item.quantity, (item.unitCents ?? 0) * item.quantity).run();
         }
         if (preference) return json({ orderId, checkoutUrl: preference.url }, 201, allowedOrigin);
         const message = [
           "Olá, Doce Encanto! Gostaria de confirmar esta encomenda:",
           "Pedido: " + orderId.slice(0, 8).toUpperCase(),
-          ...items.map((item) => item.quantity + "x " + item.name + " — " + (item.unitCents * item.quantity / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })),
-          "Subtotal: " + (subtotal / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
-          "Entrega: " + (deliveryFee / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
-          "Total estimado: " + (total / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          ...items.map((item) => item.quantity + "x " + item.name + " — " + (item.unitCents === null ? "sob orçamento" : (item.unitCents * item.quantity / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }))),
+          "Subtotal: " + (hasUnpriced ? "sob consulta" : (subtotal / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })),
+          "Entrega: " + (fulfillment === "Entrega" ? (deliveryFee / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "retirada"),
+          "Total estimado: " + (hasUnpriced ? "a confirmar com a confeitaria" : (total / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })),
           "Cliente: " + name,
           "WhatsApp: " + phone,
           "Data desejada: " + (requestedDate || "A combinar"),
