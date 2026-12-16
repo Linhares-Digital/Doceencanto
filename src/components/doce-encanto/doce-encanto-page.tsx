@@ -149,7 +149,7 @@ export function DoceEncantoPage() {
     setCart((current) => current.filter((item) => item.productId !== id));
   }
 
-  function sendOrder(event: FormEvent<HTMLFormElement>) {
+  async function sendOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!whatsapp.trim()) {
       setNotice("Configure o WhatsApp no painel para enviar sua solicitação.");
@@ -161,32 +161,57 @@ export function DoceEncantoPage() {
       const note = line.note ? ` — ${line.note}` : "";
       return `• ${line.quantity}x ${product?.name ?? "Produto"}${note}`;
     });
+    const message = [
+      "Olá! Gostaria de solicitar esta encomenda:",
+      ...items,
+      "",
+      `Nome: ${customer.name}`,
+      `Telefone: ${customer.phone}`,
+      `Data desejada: ${customer.date || "A combinar"}`,
+      `Entrega/retirada: ${customer.fulfillment}`,
+      `Endereço: ${customer.address || "Não informado"}`,
+      `Taxa de entrega configurada: ${customer.fulfillment === "Entrega" ? money(toNumber(deliveryFee)) : "R$ 0,00"}`,
+      `Observações: ${customer.notes || "—"}`,
+      "",
+      hasUnpriced ? "Gostaria de receber um orçamento." : `Subtotal ilustrativo: ${money(total)}`,
+      !hasUnpriced && customer.fulfillment === "Entrega"
+        ? `Total estimado com entrega: ${money(total + toNumber(deliveryFee))}`
+        : "",
+    ].join("\n");
 
-    const message = encodeURIComponent(
-      [
-        "Olá! Gostaria de solicitar esta encomenda:",
-        ...items,
-        "",
-        `Nome: ${customer.name}`,
-        `Telefone: ${customer.phone}`,
-        `Data desejada: ${customer.date || "A combinar"}`,
-        `Entrega/retirada: ${customer.fulfillment}`,
-        `Endereço: ${customer.address || "Não informado"}`,
-        `Taxa de entrega configurada: ${customer.fulfillment === "Entrega" ? money(toNumber(deliveryFee)) : "R$ 0,00"}`,
-        `Observações: ${customer.notes || "—"}`,
-        "",
-        hasUnpriced ? "Gostaria de receber um orçamento." : `Subtotal: ${money(total)}`,
-        !hasUnpriced && customer.fulfillment === "Entrega"
-          ? `Total estimado com entrega: ${money(total + toNumber(deliveryFee))}`
-          : "",
-      ].join("\n"),
-    );
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          customer: {
+            name: customer.name,
+            phone: customer.phone,
+            date: customer.date,
+            fulfillment: customer.fulfillment,
+            address: customer.address,
+            notes: customer.notes,
+          },
+          items: cart.map((line) => ({ productId: line.productId, quantity: line.quantity })),
+        }),
+      });
+      const result = await response.json().catch(() => ({})) as { whatsappUrl?: string; checkoutUrl?: string };
+      if (response.ok && result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+        return;
+      }
+      if (response.ok && result.whatsappUrl) {
+        setCart([]);
+        setCheckoutOpen(false);
+        setCartOpen(false);
+        window.location.href = result.whatsappUrl;
+        return;
+      }
+    } catch {
+      // The WhatsApp fallback below keeps the customer able to send the request.
+    }
 
-    window.open(
-      `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${message}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    window.location.href = `https://wa.me/${whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(message)}`;
   }
 
   function saveProduct(event: FormEvent<HTMLFormElement>) {
