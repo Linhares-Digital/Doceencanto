@@ -3,6 +3,7 @@ interface Env {
   MP_ACCESS_TOKEN?: string;
   MP_WEBHOOK_SECRET?: string;
   APP_ORIGIN?: string;
+  PAYMENTS_ENABLED?: string;
 }
 
 type CartItem = { productId: string; quantity: number };
@@ -193,22 +194,43 @@ export default {
       const total = subtotal + deliveryFee;
       const orderId = uuid();
       try {
-        const preference = await createPreference(env, orderId, [
-          ...items.map((item) => ({ name: item.name, quantity: item.quantity, unit_price: item.unitCents / 100 })),
-          ...(deliveryFee > 0 ? [{ name: "Taxa de entrega", quantity: 1, unit_price: deliveryFee / 100 }] : []),
-        ], url.origin);
+        const preference = env.PAYMENTS_ENABLED === "true" && env.MP_ACCESS_TOKEN
+          ? await createPreference(env, orderId, [
+              ...items.map((item) => ({ name: item.name, quantity: item.quantity, unit_price: item.unitCents / 100 })),
+              ...(deliveryFee > 0 ? [{ name: "Taxa de entrega", quantity: 1, unit_price: deliveryFee / 100 }] : []),
+            ], url.origin)
+          : null;
         await env.DB.prepare(
-          `INSERT INTO orders (id, customer_name, customer_phone, requested_date, fulfillment, address, notes, subtotal_cents, delivery_fee_cents, total_cents, mp_preference_id, checkout_url)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        ).bind(orderId, name, phone, requestedDate || null, fulfillment, address, notes, subtotal, deliveryFee, total, preference.id, preference.url).run();
+          `INSERT INTO orders (id, customer_name, customer_phone, requested_date, fulfillment, address, notes, subtotal_cents, delivery_fee_cents, total_cents, status, payment_status, mp_preference_id, checkout_url)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).bind(orderId, name, phone, requestedDate || null, fulfillment, address, notes, subtotal, deliveryFee, total,
+          preference ? "aguardando_pagamento" : "recebido",
+          preference ? "pending" : "awaiting_manual_confirmation",
+          preference?.id ?? null, preference?.url ?? null).run();
         for (const item of items) {
           await env.DB.prepare(
             "INSERT INTO order_items (order_id, product_id, product_name, unit_price_cents, quantity, line_total_cents) VALUES (?, ?, ?, ?, ?, ?)",
           ).bind(orderId, item.id, item.name, item.unitCents, item.quantity, item.unitCents * item.quantity).run();
         }
-        return json({ orderId, checkoutUrl: preference.url }, 201, allowedOrigin);
+        if (preference) return json({ orderId, checkoutUrl: preference.url }, 201, allowedOrigin);
+        const message = [
+          "Olá, Doce Encanto! Gostaria de confirmar esta encomenda:",
+          "Pedido: " + orderId.slice(0, 8).toUpperCase(),
+          ...items.map((item) => item.quantity + "x " + item.name + " — " + (item.unitCents * item.quantity / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })),
+          "Subtotal: " + (subtotal / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          "Entrega: " + (deliveryFee / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          "Total estimado: " + (total / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          "Cliente: " + name,
+          "WhatsApp: " + phone,
+          "Data desejada: " + (requestedDate || "A combinar"),
+          "Recebimento: " + fulfillment,
+          "Endereço: " + (address || "Não informado"),
+          "Observações: " + (notes || "Nenhuma"),
+          "Confirme disponibilidade, prazo e forma de pagamento, por favor."
+        ].join("\\n");
+        return json({ orderId, whatsappUrl: "https://wa.me/5562994897943?text=" + encodeURIComponent(message), manualConfirmation: true }, 201, allowedOrigin);
       } catch (error) {
-        return json({ error: error instanceof Error ? error.message : "Não foi possível iniciar o pagamento." }, 502, allowedOrigin);
+        return json({ error: error instanceof Error ? error.message : "Não foi possível registrar a encomenda." }, 500, allowedOrigin);
       }
     }
     if (url.pathname === "/api/webhooks/mercadopago" && request.method === "POST") {
